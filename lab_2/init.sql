@@ -15,3 +15,6 @@ INSERT INTO tasks (title, description, status) VALUES
 ('Finalizar Checkpoint 1', 'Subir containers Nginx e PHP/MySQL no Docker', 'done'),
 ('Validar Persistência', 'Testar se os volumes salvam os dados no Mac', 'pending'),
 ('Enviar PDF FIAP', 'Gerar relatório com os prints das telas', 'pending');
+
+
+--- sds
