@@ -1,0 +1,11 @@
+FROM nginx:alpine
+
+LABEL maintainer="Guylherme Ivanildo Miguel (Gilite)"
+LABEL project="FIAP - Cloud Computing - Checkpoint 1"
+
+# O Nginx Alpine usa a porta 80 por padrão
+EXPOSE 80
+
+# O Healthcheck agora testa a porta 80 interna
+HEALTHCHECK --interval=25s --timeout=3s --start-period=10s --retries=2 \
+  CMD wget -qO- http://localhost:80/ || exit 1

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CP1 - Cloud Native - Gilite</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap");
+
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --bg: #05070a;
+            --card-bg: rgba(20, 24, 28, 0.6);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --font: "Plus Jakarta Sans", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 20% 35%, rgba(0, 210, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 65%, rgba(58, 123, 213, 0.15) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* Header ocupando as duas colunas */
+        .main-header {
+            grid-column: 1 / -1;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 32px;
+            border-radius: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title-group h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-group p {
+            color: var(--text-dim);
+            margin-top: 4px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-pill {
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Card de Informações do Aluno */
+        .info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .data-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .data-label {
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .data-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Grid de Tecnologias */
+        .tech-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 24px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .tech-item img {
+            height: 40px;
+            margin-bottom: 12px;
+        }
+
+        .tech-item span {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .main-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="main-header">
+            <div class="title-group">
+                <h1>Checkpoint 01</h1>
+                <p>Cloud Computing & Serverless</p>
+            </div>
+            <div class="status-pill">Container Ativo</div>
+        </header>
+
+        <section class="info-card">
+            <div class="data-row">
+                <span class="data-label">Estudante</span>
+                <span class="data-value">Guylherme Ivanildo Miguel (Gilite)</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">RM</span>
+                <span class="data-value">562374</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Instituição</span>
+                <span class="data-value" style="color: var(--primary);">FIAP</span>
+            </div>
+        </section>
+
+        <section class="tech-card">
+            <h2 style="font-size: 1rem; color: var(--text-dim); text-transform: uppercase;">Stack Tecnológica</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <img src="https://cdn.simpleicons.org/docker/2496ed" alt="Docker">
+                    <span>Docker</span>
+                </div>
+                <div class="tech-item">
+                    <img src="https://cdn.simpleicons.org/nginx/009639" alt="Nginx">
+                    <span>Nginx</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

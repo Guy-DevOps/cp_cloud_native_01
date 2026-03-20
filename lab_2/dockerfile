@@ -1,0 +1,8 @@
+FROM php:8.2-apache
+
+RUN docker-php-ext-install pdo pdo_mysql
+
+LABEL maintainer="Guylherme Ivanildo Miguel (Gilite)"
+LABEL project="FIAP - Cloud Native - Lab 2"
+
+EXPOSE 80
